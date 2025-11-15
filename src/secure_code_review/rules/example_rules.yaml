@@ -1,0 +1,88 @@
+rules:
+  - id: custom-hardcoded-secret
+    name: Hardcoded AWS Secret Key
+    description: AWS secret key found in code
+    severity: critical
+    category: hardcoded_credentials
+    pattern: "AKIA[0-9A-Z]{16}"
+    type: regex
+    message: "AWS secret key should not be hardcoded"
+    remediation: "Use environment variables or AWS Secrets Manager"
+    cwe_id: CWE-798
+
+  - id: sql-string-format
+    name: SQL Injection via String Formatting
+    description: SQL query built with string formatting
+    severity: high
+    category: sql_injection
+    type: ast
+    message: "Use parameterized queries to prevent SQL injection"
+    remediation: "Replace string formatting with parameterized queries using '?' placeholders"
+    cwe_id: CWE-89
+    owasp_category: "A03:2021 - Injection"
+
+  - id: weak-password-hash
+    name: Weak Password Hashing
+    description: Using weak hashing algorithm for passwords
+    severity: high
+    category: weak_crypto
+    pattern: "(hashlib\\.(md5|sha1)\\(|crypt\\.crypt\\()"
+    type: regex
+    message: "Weak hashing algorithm used for password storage"
+    remediation: "Use bcrypt, scrypt, or Argon2 for password hashing"
+    cwe_id: CWE-327
+
+  - id: insecure-temp-file
+    name: Insecure Temporary File
+    description: Insecure temporary file creation
+    severity: medium
+    category: insecure_temp_file
+    pattern: "tempfile\\.mktemp\\("
+    type: regex
+    message: "Insecure temporary file creation"
+    remediation: "Use tempfile.mkstemp() or tempfile.TemporaryFile() instead"
+    cwe_id: CWE-377
+
+  - id: flask-debug-mode
+    name: Flask Debug Mode
+    description: Flask debug mode enabled
+    severity: high
+    category: debug_mode
+    pattern: "app\\.run\\(.*debug\\s*=\\s*True"
+    type: regex
+    message: "Flask debug mode should not be enabled in production"
+    remediation: "Set debug=False in production or use environment variables"
+    cwe_id: CWE-489
+
+  - id: hardcoded-jwt-secret
+    name: Hardcoded JWT Secret
+    description: JWT secret key hardcoded in source
+    severity: critical
+    category: hardcoded_credentials
+    pattern: "jwt\\.encode\\(.*['\\\"]secret['\\\"]\\s*:\\s*['\\\"]\\w+"
+    type: regex
+    message: "JWT secret key should not be hardcoded"
+    remediation: "Use environment variables for JWT secrets"
+    cwe_id: CWE-798
+
+  - id: nosql-injection
+    name: NoSQL Injection
+    description: Potential NoSQL injection vulnerability
+    severity: high
+    category: sql_injection
+    pattern: "\\.(find|findOne|update|remove)\\(\\{[^}]*\\$where"
+    type: regex
+    message: "Potential NoSQL injection using $where operator"
+    remediation: "Avoid using $where operator or properly sanitize input"
+    cwe_id: CWE-943
+
+  - id: ldap-injection
+    name: LDAP Injection
+    description: Potential LDAP injection vulnerability
+    severity: high
+    category: ldap_injection
+    pattern: "ldap\\.search.*\\+.*\\+"
+    type: regex
+    message: "LDAP query built with string concatenation"
+    remediation: "Use parameterized LDAP queries and input validation"
+    cwe_id: CWE-90
